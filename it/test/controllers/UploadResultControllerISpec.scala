@@ -55,6 +55,11 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
   val fileUploadText =
     "The selected file must be a Word document, Excel spreadsheet, PDF or image (PNG or JPG) and be smaller than 10MB."
 
+  val fileNameAllowedText =
+    "The filename of your document must only include letters a to z, numbers 0 to 9, full stops, hyphens and spaces.” For example, My.FileNAME-12a.pdf is acceptable."
+  val fileNameAllowedTextWelsh =
+    "Rhaid i enw ffeil eich dogfen gynnwys llythrennau a i z, rhifau 0 i 9, atalnodau llawn, cysylltnodau a bylchau yn unig. Er enghraifft, mae My.FileNAME-12a.pdf yn dderbyniol."
+
   val uploadedStatusText = "uploaded"
   val uploadedStatusTextWelsh = "Wedi ei lanlwytho"
 
@@ -71,6 +76,8 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
   val continueButtonWelsh = "Parhau"
 
   val headerSelector = "h1"
+  val fileUploadTextSelector = "#main-content > div > div > p:nth-child(3)"
+  val fileNameAllowedTextSelector = "#main-content > div > div > p:nth-child(4)"
   val fileUploadStatusSelector = "#main-content > div > div > dl > div > dd.govuk-summary-list__value > strong"
   val removeActionSelector = "#main-content > div > div > dl > div > dd.govuk-summary-list__actions > a"
   val fileNameSelector = "#main-content > div > div > dl > div > dt > a"
@@ -89,7 +96,11 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadText'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadText
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadText
+      }
+
+      s"has hint text on the screen of '$fileNameAllowedText'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedText
       }
 
       "has a file name" in {
@@ -122,7 +133,10 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadTextWelsh'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadTextWelsh
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadTextWelsh
+      }
+      s"has hint text on the screen of '$fileNameAllowedTextWelsh'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedTextWelsh
       }
 
       "has a file name" in {
@@ -155,8 +169,13 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadText'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadText
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadText
       }
+
+      s"has hint text on the screen of '$fileNameAllowedText'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedText
+      }
+
       "has a file upload status" in {
         document.select(fileUploadStatusSelector).text shouldBe uploadingStatusText
       }
@@ -183,7 +202,11 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadTextWelsh'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadTextWelsh
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadTextWelsh
+      }
+
+      s"has hint text on the screen of '$fileNameAllowedTextWelsh'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedTextWelsh
       }
 
       "has a file name" in {
@@ -216,8 +239,13 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadText'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadText
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadText
       }
+
+      s"has hint text on the screen of '$fileNameAllowedText'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedText
+      }
+
       "has a file upload status" in {
         document.select(fileUploadStatusSelector).text shouldBe failedStatusText
       }
@@ -244,7 +272,11 @@ class UploadResultControllerISpec extends ISpecBase with HtmlComponentHelpers {
       }
 
       s"has hint text on the screen of '$fileUploadTextWelsh'" in {
-        document.getElementsByClass("govuk-hint").text() shouldBe fileUploadTextWelsh
+        document.select(fileUploadTextSelector).text() shouldBe fileUploadTextWelsh
+      }
+
+      s"has hint text on the screen of '$fileNameAllowedTextWelsh'" in {
+        document.select(fileNameAllowedTextSelector).text() shouldBe fileNameAllowedTextWelsh
       }
 
       "has a file name" in {
